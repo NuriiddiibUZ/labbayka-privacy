@@ -126,8 +126,9 @@ function draw(){
  $('stores').innerHTML=(ios?s.reverse():s).join('');
  const ig=[row('instagram','Instagram labbayka_app',t.iguz,'https://www.instagram.com/labbayka_app/',t),row('instagram','Instagram labbayka_ru',t.igru,'https://www.instagram.com/labbayka_ru/',t)];
  const fb=[row('facebook','Facebook',t.iguz,'https://www.facebook.com/profile.php?id=61598056782525',t),row('facebook','Facebook',t.igru,'https://www.facebook.com/profile.php?id=61598589561352',t)];
- if(lang==='ru'){ig.reverse();fb.reverse()}
- $('rows').innerHTML=ig.join('')+row('youtube','YouTube',t.both,'https://www.youtube.com/@labbayka_app',t)+row('tiktok','TikTok',t.both,'https://www.tiktok.com/@labbayka.app',t)+fb.join('')+row('threads','Threads',t.iguz,'https://www.threads.com/@labbayka_app',t)+row('telegram','Telegram',t.tg,LINKS.telegram,t);
+ const th=[row('threads','Threads labbayka_app',t.iguz,'https://www.threads.com/@labbayka_app',t),row('threads','Threads labbayka_ru',t.igru,'https://www.threads.com/@labbayka_ru',t)];
+ if(lang==='ru')for(const a of [ig,fb,th])a.reverse();
+ $('rows').innerHTML=ig.join('')+row('youtube','YouTube',t.both,'https://www.youtube.com/@labbayka_app',t)+row('tiktok','TikTok',t.both,'https://www.tiktok.com/@labbayka.app',t)+fb.join('')+th.join('')+row('telegram','Telegram',t.tg,LINKS.telegram,t);
  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
 }
 document.querySelector('.langs').onclick=e=>{const l=e.target.dataset.lang;if(!l)return;lang=l;try{localStorage.lang=l}catch{}draw()};
