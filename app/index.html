@@ -125,7 +125,7 @@ function draw(){
  const s=[store('googleplay','Google Play',play,t),store('appstore','App Store',LINKS.appstore,t)];
  $('stores').innerHTML=(ios?s.reverse():s).join('');
  const ig=[row('instagram','Instagram labbayka_app',t.iguz,'https://www.instagram.com/labbayka_app/',t),row('instagram','Instagram labbayka_ru',t.igru,'https://www.instagram.com/labbayka_ru/',t)];
- $('rows').innerHTML=row('telegram','Telegram',t.tg,LINKS.telegram,t)+(lang==='ru'?ig.reverse():ig).join('')+row('youtube','YouTube',t.both,'https://www.youtube.com/@labbayka_app',t)+row('tiktok','TikTok',t.both,'https://www.tiktok.com/@labbayka.app',t);
+ $('rows').innerHTML=(lang==='ru'?ig.reverse():ig).join('')+row('youtube','YouTube',t.both,'https://www.youtube.com/@labbayka_app',t)+row('tiktok','TikTok',t.both,'https://www.tiktok.com/@labbayka.app',t)+row('telegram','Telegram',t.tg,LINKS.telegram,t);
  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
 }
 document.querySelector('.langs').onclick=e=>{const l=e.target.dataset.lang;if(!l)return;lang=l;try{localStorage.lang=l}catch{}draw()};
